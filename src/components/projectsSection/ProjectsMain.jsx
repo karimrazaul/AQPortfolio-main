@@ -30,6 +30,7 @@ const projects = [
     technologies: ["Next.js", "MongoDB", "Mongoose", "NextAuth (OTP)", "SSLCommerz"],
     image: image1,
     liveLink: "https://next-tour-gamma.vercel.app/",
+    githubLink:"https://github.com/razaulkarim2410/next-tour",
     
     align: "left",
   },

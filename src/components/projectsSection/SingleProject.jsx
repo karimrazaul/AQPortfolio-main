@@ -15,6 +15,7 @@ const SingleProject = ({
   align = "left",
   delay = 0,
   onViewDetail,
+  githubLink
 }) => {
   return (
     <motion.div
@@ -26,6 +27,7 @@ const SingleProject = ({
         align === "left" ? "md:flex-row" : "md:flex-row-reverse"
       }`}
     >
+
       {/* Text Card */}
       <div className="w-full md:w-1/2 flex flex-col justify-between p-6 rounded-2xl shadow-lg border border-gray-800 bg-gray-900/30">
         <div>
@@ -59,12 +61,13 @@ const SingleProject = ({
                 features,
                 technologies,
                 liveLink,
-                image,
                 clientLink,
                 serverLink,
+                image,
+                githubLink
               })
             }
-            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-700 hover:bg-gray-600 border border-orange hover:border-white hover:bg-darkOrange text-white rounded-lg transition"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-700 border border-orange hover:border-white hover:bg-darkOrange text-white rounded-lg transition"
           >
             View Details
           </button>
@@ -74,11 +77,44 @@ const SingleProject = ({
               href={liveLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center btn border border-orange hover:border-white hover:bg-darkOrange gap-2 px-4 py-2 bg-cyan-500/95 hover:bg-cyan-600 text-white rounded-lg transition"
+              className="inline-flex items-center gap-1 px-3 py-2 bg-cyan-500/95 border border-orange hover:border-white hover:bg-darkOrange text-white rounded-lg transition"
             >
               Live <BsFillArrowUpRightCircleFill />
             </a>
           )}
+           {githubLink && (
+            <a
+              href={githubLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 px-2 py-2 bg-cyan-500/95 border border-orange hover:border-white hover:bg-darkOrange text-white rounded-lg transition"
+            >
+              GitHub <BsFillArrowUpRightCircleFill />
+            </a>
+          )}
+
+          {/* Client & Server GitHub Links */}
+          {clientLink && (
+            <a
+              href={clientLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 px-2 py-2 bg-cyan-500/95 border border-orange hover:border-white hover:bg-darkOrange text-white rounded-lg transition"
+            >
+              Client GitHub<BsFillArrowUpRightCircleFill />
+            </a>
+          )}
+          {serverLink && (
+            <a
+              href={serverLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 px-2 py-2 bg-cyan-500/95 border border-orange hover:border-white hover:bg-darkOrange text-white rounded-lg transition"
+            >
+              Server GitHub<BsFillArrowUpRightCircleFill />
+            </a>
+          )}
+
         </div>
       </div>
 
